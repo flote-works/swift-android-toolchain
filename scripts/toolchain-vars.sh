@@ -56,18 +56,20 @@ fi
 
 SWIFT_BASE=$SWIFT_TAG-$HOST_OS
 
-case $(arch) in
-    arm64|aarch64)
-        export OS_ARCH_SUFFIX=-aarch64
-        ;;
-    amd64|x86_64)
-        export OS_ARCH_SUFFIX=
-        ;;
-    *)
-        echo "Unknown architecture $(arch)"
-        exit 1
-        ;;
-esac
+if [[ -z "${OS_ARCH_SUFFIX+x}" ]]; then
+    case $(arch) in
+        arm64|aarch64)
+            export OS_ARCH_SUFFIX=-aarch64
+            ;;
+        amd64|x86_64)
+            export OS_ARCH_SUFFIX=
+            ;;
+        *)
+            echo "Unknown architecture $(arch)"
+            exit 1
+            ;;
+    esac
+fi
 
 
 case $BUILD_COMPILER in

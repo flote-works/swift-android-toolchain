@@ -236,7 +236,7 @@ if [[ $swift_version == swift-* ]]; then
 fi
 
 if [[ -z "$sdk_name" ]]; then
-    sdk_name=readdle-swift-${swift_version}_android
+    sdk_name=swift-${swift_version}_android
 fi
 
 libxml2_version=$(versionFromTag ${swift_source_dir}/libxml2)
